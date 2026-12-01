@@ -903,4 +903,241 @@ h1, h2, h3, h4, h5, h6, .font-heading {
     transition: none !important;
     animation: none !important;
   }
+  .ai-repair-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   HostelFix AI: "AI Repair Scanner" Custom Desktop Cursor
+   Uses existing HostelFix design tokens (--color-emerald, --color-forest, --color-cream)
+   ========================================================================== */
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.ai-scanner-cursor-enabled {
+    cursor: none;
+  }
+
+  html.ai-scanner-cursor-enabled *:not(input):not(textarea):not(select):not(option):not([contenteditable="true"]):not([contenteditable=""]):not(iframe):not([data-native-cursor]):not([data-cursor="native"]) {
+    cursor: none !important;
+  }
+
+  html.ai-scanner-cursor-enabled input,
+  html.ai-scanner-cursor-enabled textarea,
+  html.ai-scanner-cursor-enabled [contenteditable="true"],
+  html.ai-scanner-cursor-enabled [contenteditable="true"] *,
+  html.ai-scanner-cursor-enabled [contenteditable=""],
+  html.ai-scanner-cursor-enabled [contenteditable=""] * {
+    cursor: text !important;
+  }
+
+  html.ai-scanner-cursor-enabled [data-native-cursor],
+  html.ai-scanner-cursor-enabled [data-native-cursor] *,
+  html.ai-scanner-cursor-enabled [data-cursor="native"],
+  html.ai-scanner-cursor-enabled [data-cursor="native"] * {
+    cursor: auto !important;
+  }
+
+  html.ai-scanner-cursor-enabled select,
+  html.ai-scanner-cursor-enabled option,
+  html.ai-scanner-cursor-enabled input[type="checkbox"],
+  html.ai-scanner-cursor-enabled input[type="radio"],
+  html.ai-scanner-cursor-enabled input[type="file"],
+  html.ai-scanner-cursor-enabled input[type="range"],
+  html.ai-scanner-cursor-enabled input[type="submit"],
+  html.ai-scanner-cursor-enabled input[type="button"],
+  html.ai-scanner-cursor-enabled input[type="reset"] {
+    cursor: pointer !important;
+  }
+}
+
+.ai-repair-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.ai-repair-cursor[data-state="hidden"] {
+  opacity: 0;
+}
+
+.ai-cursor-ring-anchor,
+.ai-cursor-dot-anchor,
+.ai-cursor-ripple-anchor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Outer AI Scanner Ring (Default: 30px) */
+.ai-cursor-ring {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 9999px;
+  border: 1.25px solid rgba(0, 168, 120, 0.56);
+  background: radial-gradient(circle, rgba(0, 168, 120, 0.05) 0%, transparent 72%);
+  box-shadow: 0 0 12px rgba(0, 168, 120, 0.22), inset 0 0 8px rgba(0, 168, 120, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    border-width 200ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease,
+    backdrop-filter 220ms ease;
+}
+
+/* Precision Reticle Ticks */
+.ai-cursor-reticle {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  color: rgba(32, 84, 63, 0.45);
+  opacity: 0.72;
+  transition: opacity 200ms ease, color 200ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle AI / Repair Micro-Glyph (hidden in default state) */
+.ai-cursor-glyph {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-forest, #20543F);
+  color: var(--color-cream, #F7F8F0);
+  border: 1px solid rgba(195, 220, 155, 0.65);
+  box-shadow: 0 2px 8px rgba(0, 168, 120, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Center Glowing Emerald-Teal Dot */
+.ai-cursor-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #5ED8B3 0%, var(--color-emerald, #00A878) 70%, var(--color-forest, #20543F) 100%);
+  box-shadow: 0 0 8px rgba(0, 168, 120, 0.65), 0 0 2px rgba(247, 248, 240, 0.9);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease, box-shadow 180ms ease;
+}
+
+/* State 2: Hover over Dashboard Cards (~42px + subtle glass fill) */
+.ai-repair-cursor[data-state="card"] .ai-cursor-ring {
+  width: 42px;
+  height: 42px;
+  border-color: rgba(0, 168, 120, 0.52);
+  background: linear-gradient(145deg, rgba(247, 248, 240, 0.24), rgba(233, 237, 218, 0.14));
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  box-shadow:
+    0 0 18px rgba(0, 168, 120, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.ai-repair-cursor[data-state="card"] .ai-cursor-reticle {
+  color: rgba(0, 168, 120, 0.55);
+  opacity: 0.9;
+}
+
+/* State 3: Hover over Buttons (Accent color + brighter glow + subtle AI glyph) */
+.ai-repair-cursor[data-state="button"] .ai-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border-width: 1.5px;
+  border-color: var(--color-emerald, #00A878);
+  background: rgba(0, 168, 120, 0.10);
+  box-shadow:
+    0 0 18px rgba(0, 168, 120, 0.45),
+    0 0 6px rgba(195, 220, 155, 0.35),
+    inset 0 0 10px rgba(0, 168, 120, 0.14);
+}
+
+.ai-repair-cursor[data-state="button"] .ai-cursor-reticle {
+  color: var(--color-emerald, #00A878);
+  transform: rotate(45deg);
+  opacity: 0.95;
+}
+
+.ai-repair-cursor[data-state="button"] .ai-cursor-glyph {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ai-repair-cursor[data-state="button"] .ai-cursor-dot {
+  transform: translate(-50%, -50%) scale(0.85);
+  box-shadow: 0 0 12px rgba(0, 168, 120, 0.85), 0 0 3px #F7F8F0;
+}
+
+/* State 4: Hover over Clickable Links/Controls (Smooth transition + subtle magnetic lock) */
+.ai-repair-cursor[data-state="clickable"] .ai-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border-color: rgba(0, 168, 120, 0.78);
+  background: rgba(0, 168, 120, 0.07);
+  box-shadow: 0 0 14px rgba(0, 168, 120, 0.30);
+}
+
+.ai-repair-cursor[data-state="clickable"] .ai-cursor-reticle {
+  color: rgba(0, 168, 120, 0.7);
+  opacity: 0.9;
+}
+
+/* State 5: Click / Press Feedback + Pulse Ripple */
+.ai-repair-cursor[data-pressed="true"] .ai-cursor-ring {
+  transform: translate(-50%, -50%) scale(0.84);
+}
+
+.ai-repair-cursor[data-pressed="true"] .ai-cursor-dot {
+  transform: translate(-50%, -50%) scale(0.75);
+}
+
+.ai-cursor-ripple-wave {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-emerald, #00A878);
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+}
+
+@keyframes aiCursorRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.05);
+    opacity: 0;
+  }
+}
+
+.ai-cursor-ripple-active .ai-cursor-ripple-wave {
+  animation: aiCursorRipple 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (pointer: coarse), (hover: none) {
+  .ai-repair-cursor {
+    display: none !important;
+  }
 }
